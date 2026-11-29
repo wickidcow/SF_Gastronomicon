@@ -46,6 +46,7 @@ public class Gastronomicon extends AbstractAddon {
         info("#======================================#");
         info("#    Gastronomicon by SchnTgaiSpock    #");
         info("#======================================#");
+        info("✦ 🍲 Loading Gastronomicon... ✦ | Maintained by wickidcow");
 
         if (getConfig().getBoolean("options.auto-update")) {
             if (getDescription().getVersion().startsWith("Dev - ")) {
