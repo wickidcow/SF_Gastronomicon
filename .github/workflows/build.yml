@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RELEASE_VERSION: "1.1.6"
-  OUTPUT_NAME: "SF_Gastronomicon1.1.6.jar"
+  RELEASE_VERSION: "1.1.7"
+  OUTPUT_NAME: "SF_Gastronomicon1.1.7.jar"
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - name: Install checksum-verified Apache Maven 3.10.0
+      - name: Install checksum-verified Apache Maven 3.10.2
         run: bash gastronomicon/scripts/install_maven_3_10.sh
       - name: Publish current Slimefun Legacy API to Maven local
         working-directory: slimefun-legacy
@@ -88,7 +88,7 @@ jobs:
           unzip -p "$OUTPUT" plugin.yml | grep -Fq "version: ${RELEASE_VERSION}"
           python3 - <<'PY'
           import pathlib, struct, zipfile
-          jar = pathlib.Path('dist/SF_Gastronomicon1.1.6.jar')
+          jar = pathlib.Path('dist/SF_Gastronomicon1.1.7.jar')
           max_major = 0
           with zipfile.ZipFile(jar) as zf:
               for name in zf.namelist():
